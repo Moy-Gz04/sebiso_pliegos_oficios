@@ -1,0 +1,3 @@
+ALTER TABLE personal_up
+  ADD COLUMN IF NOT EXISTS superior VARCHAR(200),
+  ADD COLUMN IF NOT EXISTS cargo_superior VARCHAR(200);

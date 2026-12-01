@@ -5,7 +5,9 @@ const COLUMNAS = [
   ["consecutivo", "ID"], ["nombre", "Nombre"], ["adscripcion", "Adscripción"], ["cargo", "Cargo"], ["nivel", "Nivel"],
   ["rfc", "RFC"], ["nivel_aplicacion", "Nivel aplicación"], ["no_cuenta", "No. cuenta"],
   ["no_trabajador", "No. trabajador"], ["unidad", "Unidad Administrativa"], ["departamento", "Departamento o Área"],
+  ["superior", "Superior"], ["cargo_superior", "Cargo del superior"],
 ];
+const OPCIONALES = new Set(["superior", "cargo_superior"]);
 
 let REGISTROS = [];
 const estado = { texto: "", editando: null };
@@ -36,7 +38,7 @@ function pintar() {
     : `<i class="bi bi-check-circle-fill"></i> <span>Todos confirmados</span>`;
   $("pCabeza").innerHTML = `<tr>${COLUMNAS.map(([, t]) => `<th>${t}</th>`).join("")}<th class="p-acc">Acciones</th></tr>`;
   $("tvCuerpo").innerHTML = filas.length ? filas.map(r => `<tr class="${r.validado ? "p-validado" : ""}">
-      ${COLUMNAS.map(([c, t]) => `<td data-t="${t}" class="${c === "rfc" || c === "no_cuenta" ? "tv-mono" : ""} ${c === "rfc" || c === "consecutivo" || c === "no_cuenta" ? "p-entero" : ""} ${String(r[c] ?? "").trim() ? "" : "p-falta"}">${esc(r[c])}</td>`).join("")}
+      ${COLUMNAS.map(([c, t]) => `<td data-t="${t}" class="${c === "rfc" || c === "no_cuenta" ? "tv-mono" : ""} ${c === "rfc" || c === "consecutivo" || c === "no_cuenta" ? "p-entero" : ""} ${OPCIONALES.has(c) || String(r[c] ?? "").trim() ? "" : "p-falta"}">${esc(r[c])}</td>`).join("")}
       <td class="p-acc" data-t=""><span class="p-botones">
         <button type="button" class="p-icono p-validar" data-id="${r.id}" aria-pressed="${!!r.validado}" title="${r.validado ? "Quitar confirmación" : "Confirmar datos"}" aria-label="${r.validado ? "Quitar confirmación" : "Confirmar datos"} de ${esc(r.nombre)}"><i class="bi bi-check-lg"></i></button>
         ${SOLO_LECTURA ? "" : `<button type="button" class="p-icono p-editar" data-id="${r.id}" title="Editar" aria-label="Editar a ${esc(r.nombre)}"><i class="bi bi-pencil"></i></button>`}
@@ -46,7 +48,7 @@ function pintar() {
 }
 
 function marcarVacios() {
-  COLUMNAS.forEach(([c]) => $("f_" + c).classList.toggle("p-falta", !$("f_" + c).value.trim()));
+  COLUMNAS.forEach(([c]) => $("f_" + c).classList.toggle("p-falta", !OPCIONALES.has(c) && !$("f_" + c).value.trim()));
 }
 
 function abrirEditar(id) {
@@ -62,7 +64,7 @@ function abrirEditar(id) {
 async function abrirValidar(id) {
   const r = REGISTROS.find(x => x.id === id);
   if (!r) return;
-  const vacios = COLUMNAS.filter(([c]) => !String(r[c] ?? "").trim()).map(([, t]) => t);
+  const vacios = COLUMNAS.filter(([c]) => !OPCIONALES.has(c) && !String(r[c] ?? "").trim()).map(([, t]) => t);
   if (!r.validado && vacios.length) {
     const M = window.MiniSEBISO, texto = "No se puede confirmar: faltan datos";
     if (M?.preguntar && !M.apagado) M.preguntar({ titulo: "¡Atención!", pregunta: texto, detalle: esc(`${r.nombre}. Falta: ${vacios.join(", ")}.`), soloOk: true, btnOk: "Entendido", iconoOk: "ti-check", saludoOk: "¡Va!", textoOk: "Te espero cuando esté completo." });
@@ -111,15 +113,17 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
   document.querySelector(".tv-cabeza").insertAdjacentHTML("beforeend", '<div class="p-contador" id="pContador" role="status" aria-live="polite"></div>');
   if (!SOLO_LECTURA) {
+    $("f_departamento").parentElement.insertAdjacentHTML("afterend",
+      '<label class="p-todo">Superior<input id="f_superior" maxlength="200" autocomplete="off"></label><label class="p-todo">Cargo del superior<input id="f_cargo_superior" maxlength="200" autocomplete="off"></label>');
     $("pForm").addEventListener("submit", guardar);
     $("pForm").addEventListener("input", marcarVacios);
     $("pCancelar").addEventListener("click", () => $("pDialogo").close());
   }
-  $("tvCuerpo").innerHTML = `<tr><td colspan="12" class="tv-vacio">Cargando personal…</td></tr>`;
+  $("tvCuerpo").innerHTML = `<tr><td colspan="${COLUMNAS.length + 1}" class="tv-vacio">Cargando personal…</td></tr>`;
   try {
     REGISTROS = (await api("/api/personal?up=" + encodeURIComponent(UP))).registros;
     pintar();
   } catch (err) {
-    $("tvCuerpo").innerHTML = `<tr><td colspan="12" class="tv-vacio">${esc(err.message)}</td></tr>`;
+    $("tvCuerpo").innerHTML = `<tr><td colspan="${COLUMNAS.length + 1}" class="tv-vacio">${esc(err.message)}</td></tr>`;
   }
 });
