@@ -6,7 +6,9 @@ const personas = [
     "Nora Susana Macias Garcia",
     "Sergio Yamir Balderas Bautista",
     "David Peña Sanchez",
-    "Celly Flora Aguilar Alvarez"
+    "Celly Flora Aguilar Alvarez",
+    "Laura Ramírez Cruz",
+    "Fernando Estrada Cruz"
 
 ];
 

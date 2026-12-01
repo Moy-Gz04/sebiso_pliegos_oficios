@@ -43,6 +43,16 @@ const personas = [
         nombre: "Celly Flora Aguilar Alvarez",
         categoria: "Subdirector",
         rfc: "AUAC830312GZ0"
+    },
+    {
+        nombre: "Laura Ramírez Cruz",
+        categoria: "Asesor Técnico/Gestor",
+        rfc: "RACL770807Q25"
+    },
+    {
+        nombre: "Fernando Estrada Cruz",
+        categoria: "Director de Área B",
+        rfc: "EACF510729MQ2"
     }
 
 ];

@@ -27,7 +27,9 @@ const MAPA_PERSONAS = {
     "Nora Susana Macias Garcia": 4,
     "Sergio Yamir Balderas Bautista": 5,
     "David Peña Sanchez": 6,
-    "Celly Flora Aguilar Alvarez": 7
+    "Celly Flora Aguilar Alvarez": 7,
+    "Laura Ramírez Cruz": 8,
+    "Fernando Estrada Cruz": 9
 };
 
 /** Nombres de los meses, en el mismo formato que manda la web */
