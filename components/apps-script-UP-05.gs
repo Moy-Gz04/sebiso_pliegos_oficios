@@ -35,7 +35,10 @@ const MAPA_PERSONAS = {
     "L.A.S.C. Julio Cesar Granados Colmenares": 12,
     "C. Viridiana Barraza Cortez": 13,
     "Ing. Ana Gabriela Gutiérrez Gamero": 14,
-    "Lic. Paola Guerrero Enciso": 15
+    "Lic. Paola Guerrero Enciso": 15,
+    "Victor Hugo Pérez Guati Rojo": 16,
+    "Perla Aleli Barrera Godínez": 17,
+    "Ariana Salas Lugo": 18
 };
 
 /** Nombres de los meses, en el mismo formato que manda la web */

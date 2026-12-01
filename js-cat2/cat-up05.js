@@ -91,6 +91,21 @@ const personas = [
         nombre: "Lic. Paola Guerrero Enciso",
         categoria: "Jefe de Área A",
         rfc: "Jefe de Área A"
+    },
+    {
+        nombre: "Victor Hugo Pérez Guati Rojo",
+        categoria: "Director de Área B",
+        rfc: "PEGV700506FW2"
+    },
+    {
+        nombre: "Perla Aleli Barrera Godínez",
+        categoria: "Subdirector Adjunto A",
+        rfc: "BAGP020901LK4"
+    },
+    {
+        nombre: "Ariana Salas Lugo",
+        categoria: "Director de Área B",
+        rfc: "SALA921114UX2"
     }
 
 ];
