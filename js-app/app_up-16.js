@@ -155,6 +155,23 @@ boton.addEventListener(
 
         }
 
+        /* --- Validación 3: No. de oficio obligatorio --- */
+
+        const noOficio =
+        document.getElementById("noOficio");
+
+        if(!noOficio || !noOficio.value.trim()){
+
+            mostrarAdvertencia(
+                "El campo NO. DE OFICIO es obligatorio."
+            );
+
+            if(noOficio) noOficio.focus();
+
+            return;
+
+        }
+
         /* --- Todo válido: abrir confirmación --- */
 
         abrirModal("modalConfirmacion");
