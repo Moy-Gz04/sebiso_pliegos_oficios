@@ -1,6 +1,6 @@
 const API =
 
-"https://sebiso-pliegos-oficios-1.onrender.com";
+"https://api.nouve.mx/pliegos";
 
 /* =========================
    ELEMENTOS
@@ -216,6 +216,8 @@ async function cargarRegistros(){
 
         const data =
         await respuesta.json();
+        if(selectArea.value !== area) return;   // ya se eligió otra U.P.: no pintar datos viejos
+
 
         const registrosPendientes =
 
@@ -262,6 +264,8 @@ async function cargarRegistros(){
 
         const presupuestoData =
         await presupuestoRespuesta.json();
+        if(selectArea.value !== area) return;   // ya se eligió otra U.P.: no pintar datos viejos
+
 
         const presupuestos =
 
@@ -430,304 +434,78 @@ async function cargarRegistros(){
 
             }
 
+        const cantidadPagada = parseFloat(registro.cantidad_pagada || 0)
+            .toLocaleString('es-MX', { style:'currency', currency:'MXN' });
+
+        // misma tarjeta que el registro del área (css/registro-compacto.css)
+        const ico = {
+            doc:   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>',
+            falta: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" stroke-dasharray="3 3"/></svg>'
+        };
+        const docs = [
+            ["Oficio",         registro.oficio_pdf,      "Oficio de comisión"],
+            ["Pliego",         registro.pliego_pdf,      "Pliego de comisión"],
+            ["SPG",            registro.spg_pdf,         "Solicitud Programática del Gasto"],
+            ["LAG",            registro.recibo_pdf,      "Leyenda Alusiva al Gasto"],
+            ["Recibo",         registro.factura_pdf,     "Recibo"],
+            ["Anexo C",        registro.oficio2_pdf,     "Anexo C"],
+            ["Tabla de datos", registro.tabla_datos_pdf, "Tabla de datos"]
+        ];
+        const listos = docs.filter(d => d[1]).length;
+        const fichas = docs.map(([corto, url, largo]) => url
+            ? `<a class="rc-doc rc-doc--listo" href="${url}" target="_blank" rel="noopener" title="Abrir ${largo}">${ico.doc}<span>${corto}</span></a>`
+            : `<span class="rc-doc rc-doc--falta" title="${largo}: pendiente">${ico.falta}<span>${corto}</span></span>`
+        ).join("");
+        const fechaCorta = registro.fecha
+            ? new Date(registro.fecha).toLocaleString("es-MX", { dateStyle:"short", timeStyle:"short" })
+            : "-";
+
         tbody.innerHTML += `
+    <div class="registro-card card-registro rc rc-admin ${yaPagado ? 'rc-pagado' : ''}">
 
-    <div class="registro-card">
-
-        <!-- TOP -->
-
-        <div class="registro-top">
-
-            <!-- FILA 1 -->
-
-            <div class="top-row1">
-
-                <!-- ID -->
-
-                <div class="campo-mini">
-
-                    <span>
-
-                        ID
-
-                    </span>
-
-                    <strong>
-
-                        ${registro.codigo || '-'}
-
-                    </strong>
-
-                </div>
-
-                <!-- FECHA -->
-
-                <div class="campo-mini">
-
-                    <span>
-
-                        FECHA
-
-                    </span>
-
-                    <strong>
-
-                        ${formatearFecha(
-                            registro.fecha
-                        )}
-
-                    </strong>
-
-                </div>
-
-                <!-- PERSONA -->
-
-                <div class="campo-mini campo-persona">
-
-                    <span>
-
-                        PERSONA
-
-                    </span>
-
-                    <strong>
-
-                        ${registro.persona || '-'}
-
-                    </strong>
-
-                </div>
-
-                <!-- ESTATUS -->
-
-                <div class="estatus-wrap">
-
-                    <span>
-
-                        ESTATUS
-
-                    </span>
-
-                    ${obtenerBadgeAdmin(
-                        estatusVisual
-                    )}
-
-                </div>
-
+        <div class="rc-cab">
+            <div class="rc-quien">
+                <span class="rc-persona">${registro.persona || '-'}</span>
+                <span class="rc-meta"><span class="rc-codigo">${registro.codigo || '-'}</span><span class="rc-punto" aria-hidden="true"></span>${fechaCorta}</span>
             </div>
-
-            <!-- FILA PDFS -->
-
-            <div class="top-row2">
-
-                <!-- OFICIO PDF -->
-
-                <div class="campo-mini">
-
-                    <span>
-
-                        OFICIO PDF
-
-                    </span>
-
-                    ${linkPDF(registro.oficio_pdf, "Ver Oficio", "Sin Oficio")}
-
-                </div>
-
-                <!-- PLIEGO PDF -->
-
-                <div class="campo-mini">
-
-                    <span>
-
-                        PLIEGO PDF
-
-                    </span>
-
-                    ${linkPDF(registro.pliego_pdf, "Ver Pliego", "Sin Pliego")}
-
-                </div>
-
-                <!-- SPG PDF -->
-
-                <div class="campo-mini">
-
-                    <span>
-
-                        SPG PDF
-
-                    </span>
-
-                    ${linkPDF(registro.spg_pdf, "Ver SPG", "Sin SPG")}
-
-                </div>
-
-                <!-- LEYENDA ALUSIVA AL GASTO PDF -->
-
-                <div class="campo-mini">
-
-                    <span>
-
-                        LEYENDA ALUSIVA AL GASTO PDF
-
-                    </span>
-
-                    ${linkPDF(registro.recibo_pdf, "Ver LAG", "Sin LAG")}
-
-                </div>
-
-                <!-- RECIBO PDF -->
-
-                <div class="campo-mini">
-
-                    <span>
-
-                        RECIBO PDF
-
-                    </span>
-
-                    ${linkPDF(registro.factura_pdf, "Ver Recibo", "Sin Recibo")}
-
-                </div>
-
-                <!-- ANEXO C PDF -->
-
-                <div class="campo-mini">
-
-                    <span>
-
-                        ANEXO C PDF
-
-                    </span>
-
-                    ${linkPDF(registro.oficio2_pdf, "Ver Anexo C", "Sin Anexo C")}
-
-                </div>
-
+            <div class="rc-der">
+                ${obtenerBadgeAdmin(estatusVisual)}
+                <label class="rc-importe" title="Cantidad a pagar">
+                    <span>$</span>
+                    ${yaPagado
+                        ? `<input type="text" class="input-cantidad" value="${cantidadPagada.replace('$', '')}" readonly aria-label="Cantidad pagada">`
+                        : `<input type="number" class="input-cantidad" id="cantidad-${registro.id}" placeholder="Cantidad" min="1" step="0.01" aria-label="Cantidad a pagar a ${registro.persona || ''}">`}
+                </label>
             </div>
-
         </div>
 
-        <!-- BOTTOM -->
+        <div class="rc-docs">
+            <span class="rc-docs-cuenta" title="Documentos generados"><b>${listos}</b>/${docs.length}</span>
+            ${fichas}
+        </div>
 
-        <div class="registro-bottom">
-
-            <div class="campo-observacion">
-
-                <span>
-
-                    OBSERVACIONES ÁREA
-
-                </span>
-
+        <div class="rc-pie">
+            <label class="rc-obs rc-obs--admin">
+                <span>Observaciones del área</span>
+                <textarea class="textarea-observaciones-admin" rows="2" readonly placeholder="Sin observaciones">${registro.observaciones || ''}</textarea>
+            </label>
+            <label class="rc-obs">
+                <span>Observaciones de administración</span>
                 <textarea
-                    class="textarea-obs"
-                    readonly
-                >${registro.observaciones || ''}</textarea>
-
-            </div>
-
-            <div class="campo-observacion">
-
-                <span>
-
-                    OBSERVACIONES ADMIN
-
-                </span>
-
-                <textarea
-                    class="textarea-obs-admin"
+                    class="textarea-observaciones textarea-obs-admin"
                     id="obs-admin-${registro.codigo}"
-                    placeholder="Motivo del rechazo..."
-                    ${yaPagado ? 'disabled' : ''}
+                    rows="2"
+                    placeholder="Motivo del rechazo…"
+                    ${yaPagado ? 'readonly' : ''}
                 >${registro.observaciones_admin || ''}</textarea>
-
-            </div>
-
-            <div class="campo-mini">
-
-                <span>
-
-                    CANTIDAD
-
-                </span>
-
-                ${
-
-                    yaPagado
-
-                    ?
-
-                    `
-
-                    <div class="texto-simple">
-
-                        $${parseFloat(
-
-                            registro.cantidad_pagada || 0
-
-                        ).toLocaleString(
-
-                            'es-MX',
-
-                            {
-
-                                minimumFractionDigits:2
-
-                            }
-
-                        )}
-
-                    </div>
-
-                    `
-
-                    :
-
-                    `
-
-                    <input
-                        type="number"
-                        class="input-cantidad"
-                        id="cantidad-${registro.id}"
-                        placeholder="$0.00"
-                        min="1"
-                        step="0.01"
-                    >
-
-                    `
-                }
-
-            </div>
-
-            <div class="campo-mini">
-
-                <span>
-
-                    PAGAR
-
-                </span>
-
+            </label>
+            <div class="rc-acciones">
                 ${botonPagar}
-
-            </div>
-
-            <div class="campo-mini">
-
-                <span>
-
-                    RECHAZAR
-
-                </span>
-
                 ${botonRechazar}
-
             </div>
-
         </div>
 
     </div>
-
 `;
         });
 

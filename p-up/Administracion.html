@@ -38,6 +38,7 @@ if(area !== 'Administracion'){
     <link rel="stylesheet" href="../css/ssidebar.css">
     <link rel="stylesheet" href="../css/modales.css">
     <link rel="stylesheet" href="../css/presupuestos.css">
+    <link rel="stylesheet" href="../css/admin-moderno.css?v=16">
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,7 +49,7 @@ if(area !== 'Administracion'){
   <link rel="stylesheet" href="../css/ventanas-generar.css?v=8">
 </head>
 
-<body>
+<body class="adm">
 
     <!-- SIDEBAR -->
 
@@ -76,8 +77,6 @@ if(area !== 'Administracion'){
 
         </div>
 
-        <br><br>
-
         <!-- CONTENEDOR -->
 
         <div class="contenedor-presupuesto">
@@ -96,7 +95,7 @@ if(area !== 'Administracion'){
 
                     </label>
 
-                    <select id="selectArea">
+                    <select id="selectArea" data-cards="carpeta" aria-label="Área presupuestal">
 
                         <option value="UP-01-DESPACHO">UP-01-DESPACHO</option>
 
@@ -162,7 +161,7 @@ if(area !== 'Administracion'){
 
                         </label>
 
-                        <select id="mesPresupuesto">
+                        <select id="mesPresupuesto" data-cards="chico" aria-label="Mes">
 
                             <option value="ENERO">ENERO</option>
                             <option value="FEBRERO">FEBRERO</option>
@@ -189,7 +188,7 @@ if(area !== 'Administracion'){
 
                         </label>
 
-                        <select id="anioPresupuesto">
+                        <select id="anioPresupuesto" data-cards="chico" aria-label="Año">
 
                             <option value="2026">2026</option>
                             <option value="2027">2027</option>
@@ -476,7 +475,7 @@ if(area !== 'Administracion'){
 
                     </label>
 
-                    <select id="editMes">
+                    <select id="editMes" data-cards="chico" aria-label="Mes">
 
                         <option value="ENERO">ENERO</option>
                         <option value="FEBRERO">FEBRERO</option>
@@ -503,7 +502,7 @@ if(area !== 'Administracion'){
 
                     </label>
 
-                    <select id="editAnio">
+                    <select id="editAnio" data-cards="chico" aria-label="Año">
 
                         <option value="2026">2026</option>
                         <option value="2027">2027</option>
@@ -747,8 +746,9 @@ if(area !== 'Administracion'){
     <!-- SCRIPTS -->
 
     <script src="../js/sidebar_CP.js"></script>
+    <script src="../js/selector-cards.js?v=7"></script>
   <script src="../js/encabezado-sistemas.js?v=8"></script>
-    <script src="../js/presupuestos_up-01.js"></script>
+    <script src="../js/presupuestos_up-01.js?v=3"></script>
 
   <script src="../js/minisebiso-flotante.js?v=2"></script>
   <script src="../js/asistente-extra.js?v=1"></script>

@@ -2,7 +2,7 @@
    CONFIGURACIÓN
 ========================= */
 
-const API = "https://sebiso-pliegos-oficios-1.onrender.com";
+const API = "https://api.nouve.mx/pliegos";
 
 const AREA = "UP-04";
 

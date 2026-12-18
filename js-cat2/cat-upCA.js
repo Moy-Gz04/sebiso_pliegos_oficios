@@ -223,6 +223,12 @@ const personas = [
         nombre: "Juan Javier Jaramillo Sanchez",
         categoria: "Subdirector Adjunto",
         rfc: "JASJ760213UL4"
+    },
+
+    {
+        nombre: "Adriana Avila Flores",
+        categoria: "Asistente general",
+        rfc: "AIFA9906261S7"
     }
 
 ];

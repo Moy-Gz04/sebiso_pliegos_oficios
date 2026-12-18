@@ -29,7 +29,8 @@ const MAPA_PERSONAS = {
     "David Peña Sanchez": 6,
     "Celly Flora Aguilar Alvarez": 7,
     "Laura Ramírez Cruz": 8,
-    "Fernando Estrada Cruz": 9
+    "Fernando Estrada Cruz": 9,
+    "Kevin Martín León Palacios": 10
 };
 
 /** Nombres de los meses, en el mismo formato que manda la web */

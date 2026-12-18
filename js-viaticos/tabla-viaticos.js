@@ -9,7 +9,7 @@
  *
  **********************************************************************/
 
-const API = "https://sebiso-pliegos-oficios-1.onrender.com";
+const API = "https://api.nouve.mx/pliegos";
 const MESES = ["ENERO","FEBRERO","MARZO","ABRIL","MAYO","JUNIO","JULIO","AGOSTO","SEPTIEMBRE","OCTUBRE","NOVIEMBRE","DICIEMBRE"];
 
 let REGISTROS = [];   // todos los viáticos (con up_clave / up_nombre)
@@ -23,6 +23,44 @@ const norm = (t) => String(t ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toU
 const avisar = (msg) => alert(msg);   // asistente-ventanas.js lo muestra con la mascota
 
 document.addEventListener("DOMContentLoaded", iniciar);
+
+// La carpeta cabe en la pantalla: la tabla toma el alto que sobra para que el total quede a la vista
+function ajustarAlto(){
+    const scroll = document.querySelector(".tv-scroll"), pie = document.querySelector(".tv-pie");
+    if (!scroll) return;
+    const arriba = scroll.getBoundingClientRect().top + window.scrollY;
+    const abajo = (pie ? pie.offsetHeight + 18 : 0) + 16 /* relleno carpeta */ + 56 /* margen inferior de la página */;
+    const alto = Math.max(260, window.innerHeight - arriba - abajo);
+    document.documentElement.style.setProperty("--tv-alto", alto + "px");
+}
+window.addEventListener("resize", ajustarAlto);
+window.addEventListener("load", ajustarAlto);
+
+// Chispa de soldadura que sigue la posición de la barra (el indicador nativo va transparente)
+function iniciarChispa(){
+    const scroll = document.querySelector(".tv-scroll"), carpeta = document.querySelector(".tv-tarjeta");
+    if (!scroll || !carpeta) return;
+    const chispa = document.createElement("div");
+    chispa.className = "tv-chispa";
+    chispa.setAttribute("aria-hidden", "true");
+    chispa.innerHTML = '<i class="nucleo"></i>' + '<i class="p"></i>'.repeat(8);
+    carpeta.appendChild(chispa);
+    const mover = () => {
+        const barra = scroll.offsetWidth - scroll.clientWidth;          // ancho de la barra
+        const max = scroll.scrollHeight - scroll.clientHeight;
+        chispa.hidden = !barra || max <= 0;
+        if (chispa.hidden) return;
+        const margen = 15, k = scroll.scrollTop / max;
+        chispa.style.left = (scroll.offsetLeft + scroll.offsetWidth - barra / 2) + "px";
+        chispa.style.top  = (scroll.offsetTop + margen + k * (scroll.clientHeight - margen * 2)) + "px";
+    };
+    scroll.addEventListener("scroll", mover, { passive:true });
+    window.addEventListener("resize", mover);
+    new ResizeObserver(mover).observe(scroll);
+    new MutationObserver(mover).observe(scroll, { childList:true, subtree:true });
+    mover();
+}
+document.addEventListener("DOMContentLoaded", iniciarChispa);
 
 async function iniciar(){
     $("tvBuscar").addEventListener("input", (e) => { estado.texto = e.target.value; pintar(); });
@@ -111,7 +149,9 @@ function pintarPestanas(){
         (!q || norm(`${r.nombre_servidor} ${r.rfc} ${r.municipio} ${r.mes} U.P. ${r.up_clave} ${r.up_nombre}`).includes(q)));
     const claves = [...new Set(REGISTROS.map(r => r.up_clave))].sort();
     const nombre = (c) => (UNIDADES.find(u => u.clave === c) || REGISTROS.find(r => r.up_clave === c) || {}).nombre || (REGISTROS.find(r => r.up_clave === c) || {}).up_nombre || "";
-    const pest = (up, titulo, n, tip) => `<button type="button" class="tv-pestana" role="tab" data-up="${up}" aria-selected="${estado.up === up}" title="${esc(tip)}">${titulo}<small>${n} reg.</small></button>`;
+    // abreviatura de cada U.P. (igual que en Presupuestos, Pliegos y Pagos)
+    const ABREV = { "01":"Despacho", "CA":"Coordinación", "04":"DGFA", "05":"Subse I D", "06":"DGOLP", "07":"Migrantes", "08":"Asistencia", "13":"SSPSyFA", "14":"Discapacidad", "15":"SSDSyH", "16":"DGSP" };
+    const pest = (up, titulo, n, tip) => `<button type="button" class="tv-pestana" role="tab" data-up="${up}" aria-selected="${estado.up === up}" title="${esc(tip)}"><b>${titulo}</b><small>${ABREV[up] ? esc(ABREV[up]) + " · " : ""}${n} reg.</small></button>`;
     $("tvPestanas").innerHTML = pest("", "Todas", base.length, "Todas las unidades presupuestales") +
         claves.map(c => pest(c, `U.P. ${esc(c)}`, base.filter(r => r.up_clave === c).length, nombre(c))).join("");
 }

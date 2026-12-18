@@ -286,7 +286,7 @@ btnConfirmar.addEventListener(
                 const respuestaDB =
                 await fetch(
 
-                    'https://sebiso-pliegos-oficios-1.onrender.com/api/registros',
+                    'https://api.nouve.mx/pliegos/api/registros',
 
                     {
                         method: 'POST',

@@ -23,7 +23,7 @@
   // motivo, actividades y localidades a partir de lo que le cuenten.
   const campoTexto = (n) => document.querySelector('textarea[name="' + n + '"]');
   const puedeRedactar = () => !puedeLlenar() && !!campoTexto('motivo') && !!$('municipio');
-  const API_IA = (window.IA_API_BASE || 'https://sebiso-pliegos-oficios-1.onrender.com') + '/api/ia/redactar-up';
+  const API_IA = (window.IA_API_BASE || 'https://api.nouve.mx/pliegos') + '/api/ia/redactar-up';
 
   // Regla del motivo según el formulario (viene en su placeholder)
   function reglaMotivo() {

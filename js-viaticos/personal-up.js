@@ -1,4 +1,4 @@
-const API = "https://sebiso-pliegos-oficios-1.onrender.com";
+const API = "https://api.nouve.mx/pliegos";
 const UP = document.body.dataset.up;
 const SOLO_LECTURA = document.body.dataset.soloLectura === "1";
 const COLUMNAS = [

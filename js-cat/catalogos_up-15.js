@@ -8,7 +8,8 @@ const personas = [
     "David Peña Sanchez",
     "Celly Flora Aguilar Alvarez",
     "Laura Ramírez Cruz",
-    "Fernando Estrada Cruz"
+    "Fernando Estrada Cruz",
+    "Kevin Martín León Palacios"
 
 ];
 

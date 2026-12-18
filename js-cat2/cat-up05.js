@@ -106,6 +106,37 @@ const personas = [
         nombre: "Ariana Salas Lugo",
         categoria: "Director de Área B",
         rfc: "SALA921114UX2"
+    },
+    {
+        nombre: "Lic. Nestor Martin Castillo Ventura",
+        categoria: "Subdirector de área C",
+        rfc: "CAVN9201107E8"
+    },
+    {
+        nombre: "Ing. Javier Ortiz Nochebuena",
+        categoria: "Subdirector Adjunto",
+        rfc: "OINJ950706952"
+    },
+    {
+        nombre: "C. Ángel Velasco Rocha",
+        categoria: "Técnico Especializado",
+        rfc: "VERA960521S45"
+    },
+    {
+        nombre: "C. Luz Juliana Bautista Duran",
+        categoria: "Jefe de Área A",
+        rfc: "BADL830905P80"
+    },
+    {
+        nombre: "Lic. Yadira Sánchez Vázquez",
+        categoria: "Supervisor/Analista",
+        rfc: "SAVY910620EV1"
+    },
+
+    {
+        nombre: "Adriana Avila Flores",
+        categoria: "Asistente general",
+        rfc: "AIFA9906261S7"
     }
 
 ];

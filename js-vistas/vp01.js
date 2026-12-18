@@ -1,6 +1,6 @@
 const API =
 
-"https://sebiso-pliegos-oficios-1.onrender.com";
+"https://api.nouve.mx/pliegos";
 
 /* =========================
    AREA FIJA

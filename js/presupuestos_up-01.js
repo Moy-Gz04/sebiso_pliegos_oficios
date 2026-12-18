@@ -3,7 +3,7 @@
    URL base del servidor API
 ================================================ */
 
-const API = "https://sebiso-pliegos-oficios-1.onrender.com";
+const API = "https://api.nouve.mx/pliegos";
 
 
 /* ================================================
@@ -330,9 +330,13 @@ async function cargarHistorial() {
     try {
 
         const area = document.getElementById("selectArea").value.trim();
+        if(!area) return;   // aún no se elige U.P. (la carpeta muestra la nota)
+
 
         const respuesta = await fetch(`${API}/api/presupuestos/${area}`);
         const resultado = await respuesta.json();
+        if(document.getElementById("selectArea").value.trim() !== area) return;   // ya se eligió otra U.P.
+
 
         if (miCarga !== cargaHistorialId) return;
 
@@ -441,9 +445,13 @@ async function cargarGastos() {
     try {
 
         const area = document.getElementById("selectArea").value.trim();
+        if(!area) return;   // aún no se elige U.P. (la carpeta muestra la nota)
+
 
         const respuesta = await fetch(`${API}/api/presupuestos/${area}`);
         const resultado = await respuesta.json();
+        if(document.getElementById("selectArea").value.trim() !== area) return;   // ya se eligió otra U.P.
+
 
         if (miCarga !== cargaGastosId) return;
 

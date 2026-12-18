@@ -1,6 +1,6 @@
 const API =
 
-"https://sebiso-pliegos-oficios-1.onrender.com";
+"https://api.nouve.mx/pliegos";
 
 /* =========================
    ELEMENTOS
@@ -46,6 +46,8 @@ async function cargarPagados(){
 
         const area =
         selectArea.value;
+        if(!area) return;   // aún no se elige U.P. (la carpeta muestra la nota)
+
 
         const respuesta =
         await fetch(
@@ -56,6 +58,8 @@ async function cargarPagados(){
 
         const data =
         await respuesta.json();
+        if(selectArea.value !== area) return;   // ya se eligió otra U.P.: no pintar datos viejos
+
 
         console.log(data);
 

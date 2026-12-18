@@ -11,7 +11,6 @@ const router = express.Router();
 router.post("/login", async (req, res) => {
   try {
     const { usuario, password } = req.body;
-    console.log("BODY:", req.body);
 
     const result = await pool.query(
       "SELECT * FROM usuarios WHERE usuario = $1",

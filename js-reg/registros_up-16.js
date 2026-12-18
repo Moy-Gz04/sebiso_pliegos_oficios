@@ -8,7 +8,7 @@
 const tbody = document.getElementById("tbodyResultados");
 
 /** URL base del backend (Render) */
-const API = "https://sebiso-pliegos-oficios-1.onrender.com";
+const API = "https://api.nouve.mx/pliegos";
 
 /**
  * Código del registro activo en cada modal.

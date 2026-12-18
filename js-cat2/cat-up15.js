@@ -53,6 +53,11 @@ const personas = [
         nombre: "Fernando Estrada Cruz",
         categoria: "Director de Área B",
         rfc: "EACF510729MQ2"
+    },
+    {
+        nombre: "Kevin Martín León Palacios",
+        categoria: "Subdirector Adjunto A",
+        rfc: "LEPK920611971"
     }
 
 ];
@@ -90,7 +95,8 @@ const catalogoUP = [
 const catalogoRubro = [
 
     "8402050",
-    "6114190"
+    "6114190",
+    "5107030"
 ];
 
 

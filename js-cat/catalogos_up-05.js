@@ -17,7 +17,13 @@ const personas = [
     "Lic. Paola Guerrero Enciso",
     "Victor Hugo Pérez Guati Rojo",
     "Perla Aleli Barrera Godínez",
-    "Ariana Salas Lugo"
+    "Ariana Salas Lugo",
+    "Lic. Nestor Martin Castillo Ventura",
+    "Ing. Javier Ortiz Nochebuena",
+    "C. Ángel Velasco Rocha",
+    "C. Luz Juliana Bautista Duran",
+    "Lic. Yadira Sánchez Vázquez",
+    "Adriana Avila Flores"
 ];
 
 /* ============================================================

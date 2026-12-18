@@ -20,7 +20,7 @@
 
   const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  const API = 'https://sebiso-pliegos-oficios-1.onrender.com/api';
+  const API = 'https://api.nouve.mx/pliegos/api';
   const origFetch = window.fetch.bind(window);
   const token = () => localStorage.getItem('token') || '';
   let usuario = null;

@@ -1,0 +1,459 @@
+/* =====================================================================
+   ADMIN MODERNO — Presupuestos, Pliegos y Pagos Realizados
+   Misma familia visual que «Viáticos por U.P.»: guinda, dorado y
+   superficies blancas. Va DESPUÉS de la hoja propia de cada página y
+   todo cuelga de body.adm para ganarle a esas reglas sin !important.
+===================================================================== */
+
+body.adm{
+    --a-g:#5F2132; --a-g2:#3D1420; --a-d:#A9824C; --a-d2:#7C5D31;
+    --a-borde:#E4D6C8; --a-linea:#F1EAE1; --a-suave:#FBF6EE;
+    --a-txt:#201017; --a-txt2:#6B5563;
+    font-family:'Montserrat',system-ui,sans-serif;
+    color:var(--a-txt);
+}
+
+/* ---------- encabezado de la vista ---------- */
+.adm .adm-cabeza{
+    max-width:1200px; margin:22px auto 14px; padding:0 24px;
+    display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap;
+}
+.adm .adm-eyebrow{ margin:0; font-size:11px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:var(--a-d); }
+.adm .adm-cabeza h1{ margin:2px 0 0; font-size:26px; font-weight:800; color:var(--a-g); letter-spacing:-.3px; }
+
+/* ---------- contenedores ---------- */
+.adm .contenedor-pagos,
+.adm .contenedor-presupuesto{ max-width:1200px; width:auto; margin:0 auto; padding:0 24px 48px; box-sizing:border-box; }
+
+.adm .top-pagos,
+.adm .top-presupuesto{
+    width:auto; margin:0 0 14px; padding:0;
+    display:flex; align-items:stretch; justify-content:space-between; gap:14px; flex-wrap:wrap;
+}
+.adm .top-pagos > .fila,
+.adm .top-presupuesto > .fila{ flex:1 1 420px; min-width:0; margin:0; width:auto; }
+
+.adm .fila label,
+.adm .campo-periodo label{
+    display:block; margin:0 0 7px; font-size:11px; font-weight:700; letter-spacing:.6px;
+    text-transform:uppercase; color:var(--a-txt2); background:none; padding:0;
+}
+
+/* ---------- cards de selección (js/selector-cards.js) ---------- */
+.sc-cards{
+    display:flex; gap:6px; overflow-x:auto; overflow-y:hidden; padding:2px 2px 4px;
+    scrollbar-width:thin; scrollbar-color:var(--a-borde,#E4D6C8) transparent; scroll-behavior:smooth;
+}
+.sc-cards::-webkit-scrollbar{ height:5px; }
+.sc-cards::-webkit-scrollbar-thumb{ background:var(--a-borde,#E4D6C8); border-radius:9px; }
+.sc-card{
+    flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:1px;
+    min-width:74px; max-width:170px; padding:8px 14px 9px;
+    border:1px solid var(--a-borde,#E4D6C8); border-radius:11px; background:#fff;
+    font:600 13px 'Montserrat',sans-serif; color:var(--a-txt2,#6B5563); cursor:pointer; text-align:left;
+    transition:background .15s, border-color .15s, color .15s, transform .15s;
+}
+.sc-card b{ font-weight:700; white-space:nowrap; }
+.sc-card small{ font-size:10.5px; font-weight:600; opacity:.8; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-transform:capitalize; }
+.sc-card:hover{ color:var(--a-g,#5F2132); border-color:var(--a-d,#A9824C); background:var(--a-suave,#FBF6EE); }
+.sc-card:active{ transform:scale(.97); }
+.sc-card[aria-selected="true"]{ background:var(--a-g,#5F2132); border-color:var(--a-g,#5F2132); color:#fff; box-shadow:0 4px 12px rgba(95,33,50,.22); }
+.sc-card:focus-visible{ outline:2px solid var(--a-d,#A9824C); outline-offset:2px; }
+.sc-chico .sc-card{ min-width:0; padding:7px 12px; font-size:12px; border-radius:9px; }
+@media (prefers-reduced-motion:reduce){ .sc-card, .sc-cards{ transition:none; scroll-behavior:auto; } }
+
+/* ---------- saldo ---------- */
+.adm .saldo-card{
+    flex:0 0 auto; min-width:230px; margin:0; padding:14px 22px; border-radius:14px; text-align:left;
+    background:linear-gradient(135deg,var(--a-g),var(--a-g2)); border:0;
+    box-shadow:0 1px 2px rgba(32,16,23,.06), 0 10px 26px rgba(95,33,50,.18);
+    display:flex; flex-direction:column; justify-content:center;
+}
+.adm .saldo-card span{ font-size:10.5px; letter-spacing:1px; color:#E7CD86; font-weight:700; }
+.adm .saldo-card h2{ margin:4px 0 0; font-size:26px; font-weight:800; color:#fff; font-variant-numeric:tabular-nums; letter-spacing:-.3px; }
+
+/* ---------- tarjetas / superficies ---------- */
+.adm .tabla-container,
+.adm .form-presupuesto,
+.adm .historial-container{
+    width:auto; margin:0 0 18px; padding:18px 20px; background:#fff;
+    border:1px solid var(--a-borde); border-radius:14px;
+    box-shadow:0 1px 2px rgba(32,16,23,.04), 0 8px 24px rgba(32,16,23,.05);
+}
+.adm .tabla-header{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 12px; padding:0; background:none; border:0; }
+.adm .tabla-header h2,
+.adm .historial-container h2{
+    margin:0 0 12px; font-size:13px; font-weight:800; letter-spacing:.8px; color:var(--a-g); text-transform:uppercase; text-align:left;
+}
+.adm .tabla-header h2{ margin:0; }
+.adm #contadorResultados{ padding:4px 10px; border-radius:999px; background:#F9F0F3; color:var(--a-g); font-size:11.5px; font-weight:700; box-shadow:none; border:0; }
+
+/* ---------- campos ---------- */
+.adm input[type="text"],
+.adm input[type="number"]{
+    width:100%; box-sizing:border-box; padding:10px 12px; border:1.5px solid var(--a-borde); border-radius:10px;
+    background:#fff; font:500 13.5px 'Montserrat',sans-serif; color:var(--a-txt); box-shadow:none; height:auto;
+}
+.adm input[type="text"]:focus,
+.adm input[type="number"]:focus{ outline:0; border-color:var(--a-g); box-shadow:0 0 0 3px rgba(95,33,50,.1); }
+.adm input[type="file"]{
+    width:100%; box-sizing:border-box; padding:8px; border:1.5px dashed var(--a-borde); border-radius:10px; background:var(--a-suave);
+    font:500 12.5px 'Montserrat',sans-serif; color:var(--a-txt2);
+}
+.adm input[type="file"]::file-selector-button{
+    margin-right:10px; padding:7px 14px; border:0; border-radius:999px; background:var(--a-g); color:#fff;
+    font:600 12px 'Montserrat',sans-serif; cursor:pointer;
+}
+
+/* formulario de presupuesto en rejilla */
+.adm .form-presupuesto{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 18px; }
+.adm .form-presupuesto > .fila,
+.adm .form-presupuesto > .fila-periodo{ margin:0; width:auto; }
+.adm .form-presupuesto > .fila-periodo{ grid-column:1 / -1; display:flex; flex-direction:column; gap:12px; }
+.adm .campo-periodo{ width:auto; min-width:0; margin:0; }
+.adm #btnGuardarPresupuesto{
+    grid-column:1 / -1; justify-self:end; width:auto; margin:4px 0 0; padding:11px 26px; border:0; border-radius:999px;
+    background:var(--a-g); color:#fff; font:700 13px 'Montserrat',sans-serif; letter-spacing:.3px; cursor:pointer; box-shadow:0 6px 16px rgba(95,33,50,.2);
+}
+.adm #btnGuardarPresupuesto:hover{ background:var(--a-g2); transform:none; }
+
+/* ---------- pestañas Ingresos / Gastos ---------- */
+.adm .tabs-tablas{ display:inline-flex; gap:4px; padding:4px; margin:0 0 14px; background:var(--a-suave); border:1px solid var(--a-borde); border-radius:999px; }
+.adm .tab-btn{ padding:7px 18px; border:0; border-radius:999px; background:none; color:var(--a-txt2); font:700 12px 'Montserrat',sans-serif; letter-spacing:.4px; cursor:pointer; box-shadow:none; }
+.adm .tab-btn:hover{ color:var(--a-g); background:none; }
+.adm .tab-btn.activo{ background:var(--a-g); color:#fff; box-shadow:0 3px 10px rgba(95,33,50,.2); }
+
+/* ---------- tablas ---------- */
+.adm .tabla-responsive{ overflow:auto; max-height:calc(100vh - 300px); border:1px solid var(--a-linea); border-radius:10px; box-shadow:none; background:#fff; }
+.adm .tabla-responsive table{ width:100%; border-collapse:collapse; margin:0; font-size:13px; border-radius:0; box-shadow:none; }
+.adm .tabla-responsive thead{ background:none; }
+.adm .tabla-responsive th{
+    position:sticky; top:0; z-index:1; background:var(--a-g); color:#fff; padding:11px 12px; text-align:left;
+    font-size:11.5px; font-weight:700; letter-spacing:.4px; white-space:nowrap; border:0;
+}
+.adm .tabla-responsive td{ padding:10px 12px; border:0; border-bottom:1px solid var(--a-linea); color:var(--a-txt); text-align:left; vertical-align:middle; background:none; }
+.adm .tabla-responsive tbody tr:hover td{ background:var(--a-suave); }
+.adm .tabla-responsive tbody tr:last-child td{ border-bottom:0; }
+
+/* botones PDF / acciones */
+.adm .btn-pdf,
+.adm .btn-link{
+    display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px;
+    border:1.5px solid var(--a-borde); background:#fff; color:var(--a-g); font:600 12px 'Montserrat',sans-serif;
+    text-decoration:none; box-shadow:none; cursor:pointer; transition:background .15s,border-color .15s;
+}
+.adm .btn-pdf:hover,
+.adm .btn-link:hover{ background:var(--a-suave); border-color:var(--a-d); color:var(--a-g); transform:none; }
+.adm .btn-link.btn-link-vacio{ color:#B5A6AD; border-style:dashed; cursor:default; background:#fff; }
+
+/* ---------- registros de pliegos (cards) ---------- */
+.adm .contenedor-registros{ display:flex; flex-direction:column; gap:10px; padding:0; max-height:none; background:none; }
+.adm .registro-card{
+    margin:0; padding:14px 16px; border:1px solid var(--a-borde); border-radius:12px; background:#fff;
+    box-shadow:none; transition:border-color .15s, box-shadow .15s;
+}
+.adm .registro-card:hover{ border-color:var(--a-d); box-shadow:0 6px 18px rgba(32,16,23,.06); transform:none; }
+.adm .campo-mini span,
+.adm .estatus-wrap span{ font-size:10.5px; font-weight:700; letter-spacing:.5px; color:var(--a-txt2); text-transform:uppercase; }
+.adm .campo-mini strong,
+.adm .campo-persona strong{ color:var(--a-txt); }
+.adm .textarea-obs-admin,
+.adm .textarea-obs{
+    border:1.5px solid var(--a-borde); border-radius:10px; font:500 13px 'Montserrat',sans-serif; background:#fff; box-shadow:none;
+}
+.adm .textarea-obs-admin:focus{ outline:0; border-color:var(--a-g); box-shadow:0 0 0 3px rgba(95,33,50,.1); }
+.adm .input-cantidad{ border:1.5px solid var(--a-borde); border-radius:10px; font:600 13px 'Montserrat',sans-serif; }
+.adm .input-cantidad:focus{ outline:0; border-color:var(--a-g); box-shadow:0 0 0 3px rgba(95,33,50,.1); }
+.adm .btn-pagar{ border-radius:999px; background:var(--a-g); border:0; color:#fff; font-weight:700; box-shadow:0 4px 12px rgba(95,33,50,.2); }
+.adm .btn-pagar:hover{ background:var(--a-g2); transform:none; }
+.adm .btn-rechazar{ border-radius:999px; background:#fff; border:1.5px solid #E7C3CB; color:#A32D2D; font-weight:700; box-shadow:none; }
+.adm .btn-rechazar:hover{ background:#FCE4EC; transform:none; }
+.adm .badge-estatus{ border-radius:999px; font-size:11px; font-weight:700; letter-spacing:.3px; box-shadow:none; }
+.adm .texto-vacio{ padding:36px 12px; color:var(--a-txt2); text-align:center; background:none; border:1px dashed var(--a-borde); border-radius:12px; }
+
+/* ---------- modal editar ---------- */
+.adm .modal-editar .fila-periodo{ display:flex; flex-direction:column; gap:10px; }
+.adm .modal-editar .campo-periodo{ width:auto; }
+.adm .edit-info{ border-radius:10px; background:var(--a-suave); border:1px solid var(--a-linea); box-shadow:none; }
+
+@media (max-width:760px){
+    .adm .adm-cabeza, .adm .contenedor-pagos, .adm .contenedor-presupuesto{ padding-left:16px; padding-right:16px; }
+    .adm .form-presupuesto{ grid-template-columns:1fr; }
+    .adm .saldo-card{ flex:1 1 100%; }
+}
+
+/* ---------- neutraliza el layout viejo (.fila con etiqueta guinda a la izquierda, botón global a 100%) ---------- */
+.adm .top-pagos{ flex-direction:row; }
+.adm .top-pagos .fila:has(#inputBusqueda){ flex-basis:100%; }
+.adm .fila,
+.adm .campo-periodo{ display:flex; flex-direction:column; align-items:stretch; height:auto; margin:0; gap:0; }
+.adm .fila label,
+.adm .campo-periodo label{
+    width:auto; min-width:0; height:auto; display:block; padding:0; border-radius:0; background:none; box-shadow:none;
+    color:var(--a-txt2); justify-content:flex-start;
+}
+.adm .fila > input,
+.adm .campo-periodo > input{ border-radius:10px; flex:none; }
+.adm .sc-card{ width:auto; margin:0; letter-spacing:0; }
+.adm .sc-card:not([aria-selected="true"]){ background:#fff; color:var(--a-txt2); }
+.adm .sc-card:not([aria-selected="true"]):hover{ background:var(--a-suave); color:var(--a-g); transform:none; }
+.adm .sc-card[aria-selected="true"]:hover{ background:var(--a-g); transform:none; }
+.adm .tab-btn{ width:auto; margin:0; }
+.adm .tab-btn:not(.activo){ background:none; }
+.adm .fila label,
+.adm .campo-periodo label{ line-height:1.5; padding-top:2px; overflow:visible; -webkit-text-fill-color:currentColor; background-clip:border-box; }
+body.adm a.btn-pdf{ min-width:0; height:auto; background:#fff; color:var(--a-g) !important; border:1.5px solid var(--a-borde); box-shadow:none; font-weight:600; }
+body.adm a.btn-pdf:hover{ background:var(--a-suave); border-color:var(--a-d); transform:none; }
+
+/* =====================================================================
+   CARPETA — las pestañas de U.P. son los separadores y la vista es la hoja
+   (js/selector-cards.js arma .cp-pestanas + .cp-carpeta > .cp-hoja)
+===================================================================== */
+body.adm{ --a-manila:#EBD9B4; --a-manila2:#DCC498; --a-manila3:#C9AD7A; }
+.adm .contenedor-pagos,
+.adm .contenedor-presupuesto{ width:90%; max-width:none; padding:18px 0 48px; }
+
+.adm .cp-pestanas{
+    position:relative; z-index:2; gap:0; padding:0 18px; margin:0 0 -1px; overflow-x:auto; overflow-y:hidden;
+    align-items:flex-end; scrollbar-width:none;
+}
+.adm .cp-pestanas::-webkit-scrollbar{ display:none; }
+.adm .cp-pestanas .sc-card,
+.adm .cp-pestanas .sc-card:not([aria-selected="true"]){
+    position:relative; min-width:92px; max-width:none; margin:0 -6px 0 0; padding:9px 20px 10px;
+    border:1px solid var(--a-manila3); border-bottom:0; border-radius:12px 12px 0 0;
+    background:linear-gradient(#E4CFA5,var(--a-manila2)); color:#6A5130;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 2px 0 3px rgba(60,40,10,.10);
+    transform:translateY(5px); transition:transform .22s cubic-bezier(.2,.8,.2,1), background .2s, color .2s;
+}
+.adm .cp-pestanas .sc-card:nth-child(odd):not([aria-selected="true"]){ background:linear-gradient(#E9D5AE,#D8BF92); }
+.adm .cp-pestanas .sc-card:not([aria-selected="true"]):hover{ transform:translateY(1px); color:var(--a-g); background:linear-gradient(#F1E2C2,var(--a-manila)); }
+.adm .cp-pestanas .sc-card[aria-selected="true"],
+.adm .cp-pestanas .sc-card[aria-selected="true"]:hover{
+    z-index:3; transform:translateY(0); padding-bottom:14px;
+    background:var(--a-manila); color:var(--a-g); border-color:var(--a-manila3);
+    box-shadow:inset 0 3px 0 var(--a-g), 0 -4px 10px rgba(60,40,10,.10);
+}
+.adm .cp-pestanas .sc-card small{ color:inherit; }
+
+.adm .cp-carpeta{
+    position:relative; z-index:1; padding:16px; border:1px solid var(--a-manila3); border-radius:4px 16px 16px 16px;
+    background:repeating-linear-gradient(115deg, rgba(255,255,255,.07) 0 2px, transparent 2px 7px), var(--a-manila);
+    box-shadow:0 2px 0 var(--a-manila2), 0 4px 0 #CDB386, 0 18px 40px rgba(60,40,10,.18);
+}
+.adm .cp-hoja{
+    position:relative; padding:20px 22px 22px 56px; border-radius:6px;
+    background:linear-gradient(90deg, transparent 0 36px, rgba(169,40,60,.16) 36px 37px, transparent 37px), #FFFDF8;
+    box-shadow:0 1px 2px rgba(60,40,10,.12), 0 6px 16px rgba(60,40,10,.08);
+}
+.adm .cp-fila-vacia{ display:none !important; }
+.adm .cp-hoja .top-pagos,
+.adm .cp-hoja .top-presupuesto{ justify-content:flex-end; }
+.adm .cp-hoja .tabla-container,
+.adm .cp-hoja .form-presupuesto,
+.adm .cp-hoja .historial-container{ box-shadow:none; border-color:var(--a-linea); }
+.adm .tabla-responsive{ max-height:none; }
+
+/* animaciones de la hoja y de los datos */
+@keyframes cpSaca{ from{ opacity:0; transform:translateY(14px) rotate(-.3deg); } to{ opacity:1; transform:none; } }
+@keyframes cpDato{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+@keyframes cpPulso{ 0%,100%{ transform:scale(1); } 40%{ transform:scale(1.04); } }
+.adm .cp-hoja,
+.adm .cp-hoja.cp-entra{ animation:cpSaca .45s cubic-bezier(.2,.8,.2,1) both; }
+.adm .cp-dato{ animation:cpDato .38s cubic-bezier(.2,.8,.2,1) both; }
+.adm .saldo-card.cp-pulso{ animation:cpPulso .6s ease; }
+@media (prefers-reduced-motion:reduce){
+    .adm .cp-hoja, .adm .cp-hoja.cp-entra, .adm .cp-dato, .adm .saldo-card.cp-pulso{ animation:none; }
+    .adm .cp-pestanas .sc-card{ transition:none; }
+}
+@media (max-width:760px){
+    .adm .contenedor-pagos, .adm .contenedor-presupuesto{ width:auto; padding:12px 12px 40px; }
+    .adm .cp-carpeta{ padding:8px; }
+    .adm .cp-hoja{ padding:14px; background:#FFFDF8; }
+}
+.adm .cp-pestanas .sc-card,
+.adm .cp-pestanas .sc-card:not([aria-selected="true"]){ height:50px; justify-content:center; }
+.adm .cp-pestanas .sc-card[aria-selected="true"]{ height:55px; }
+
+/* carpeta guinda */
+body.adm{ --a-manila:#6E2638; --a-manila2:#56192A; --a-manila3:#3D1420; }
+.adm .cp-pestanas .sc-card,
+.adm .cp-pestanas .sc-card:not([aria-selected="true"]),
+.adm .cp-pestanas .sc-card:nth-child(odd):not([aria-selected="true"]){ background:linear-gradient(#5A1C2C,#47131F); color:#D9B9C2; box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 2px 0 3px rgba(20,4,10,.25); }
+.adm .cp-pestanas .sc-card:not([aria-selected="true"]):hover{ background:linear-gradient(#7A2C40,#621F30); color:#fff; }
+.adm .cp-pestanas .sc-card[aria-selected="true"],
+.adm .cp-pestanas .sc-card[aria-selected="true"]:hover{ background:var(--a-manila); color:#fff; box-shadow:inset 0 3px 0 #C9A24E, 0 -4px 10px rgba(20,4,10,.18); }
+.adm .cp-pestanas .sc-card[aria-selected="true"] small{ color:#E7CD86; opacity:1; }
+.adm .cp-carpeta{ box-shadow:0 2px 0 var(--a-manila2), 0 4px 0 var(--a-manila3), 0 18px 40px rgba(40,8,18,.28); }
+
+/* sin cuadro detrás de la carpeta */
+.adm .contenedor-pagos,
+.adm .contenedor-presupuesto{ background:none; box-shadow:none; border:0; }
+
+/* ---------- registro de pliego: usa css/registro-compacto.css (mismo diseño que el área) ---------- */
+.adm .rc-admin .rc-importe .input-cantidad{ border:0; box-shadow:none; height:auto; padding:0; text-align:left; background:none; font:inherit; }
+.adm .rc-admin .rc-acciones button{ width:100%; margin:0; height:38px; border-radius:10px; font-size:12.5px; }
+.adm .rc-admin .btn-pagar{ background:#2E7D32; color:#fff; border:0; box-shadow:none; }
+.adm .rc-admin .btn-pagar:hover{ background:#256628; }
+.adm .rc-admin .btn-rechazar{ background:#fff; color:#6E1B2F; border:1.5px solid #6E1B2F; }
+.adm .rc-admin .btn-pagado{ background:#E8F3EA; color:#2E7D32; border:0; }
+.adm .rc-admin .btn-deshabilitado{ background:#F3F0EE; color:#9A8F93; border:0; }
+.adm .rc-admin.rc-pagado .rc-importe{ opacity:.85; }
+
+/* =====================================================================
+   HOJAS — el interior de la carpeta es guinda y cada bloque es una hoja
+   de papel que se despliega (cae desde su borde superior)
+===================================================================== */
+.adm .cp-hoja{ padding:6px 4px 4px; background:none; box-shadow:none; border-radius:0; perspective:1400px; }
+.adm .cp-hoja > .top-pagos .fila label,
+.adm .cp-hoja > .top-presupuesto .fila label{ color:#E7CD86; }
+
+.adm .cp-hoja .tabla-container,
+.adm .cp-hoja .form-presupuesto,
+.adm .cp-hoja .historial-container,
+.adm .cp-hoja .registro-card{
+    position:relative; border:0; border-radius:2px;
+    background:
+      linear-gradient(90deg, transparent 0 30px, rgba(190,50,70,.22) 30px 31px, transparent 31px),
+      repeating-linear-gradient(180deg, transparent 0 27px, rgba(70,110,170,.07) 27px 28px),
+      #FFFDF7;
+    box-shadow:0 1px 1px rgba(20,4,10,.18), 0 10px 22px -6px rgba(20,4,10,.45);
+    transform-origin:50% 0;
+    backface-visibility:hidden;
+}
+/* hojas apiladas debajo */
+.adm .cp-hoja .tabla-container::before,
+.adm .cp-hoja .form-presupuesto::before,
+.adm .cp-hoja .historial-container::before{
+    content:""; position:absolute; inset:5px -4px -6px 4px; z-index:-1; background:#F3EDE0; border-radius:2px;
+    box-shadow:0 6px 14px -4px rgba(20,4,10,.4); transform:rotate(.6deg);
+}
+/* esquina doblada */
+.adm .cp-hoja .tabla-container::after,
+.adm .cp-hoja .form-presupuesto::after,
+.adm .cp-hoja .historial-container::after,
+.adm .cp-hoja .registro-card::after{
+    content:""; position:absolute; right:0; bottom:0; width:22px; height:22px;
+    background:linear-gradient(315deg, #6E2638 0 50%, #E9DFCB 50% 100%);
+    box-shadow:-2px -2px 4px rgba(20,4,10,.12);
+}
+.adm .cp-hoja .tabla-container,
+.adm .cp-hoja .form-presupuesto,
+.adm .cp-hoja .historial-container{ padding-left:46px; isolation:isolate; }
+.adm .cp-hoja .contenedor-registros{ gap:14px; }
+.adm .cp-hoja .registro-card{ padding-left:44px; background-color:#FFFEFA; }
+.adm .cp-hoja .registro-card:nth-child(even){ transform:rotate(-.25deg); }
+.adm .cp-hoja .registro-card:nth-child(odd){ transform:rotate(.2deg); }
+.adm .cp-hoja .registro-card:hover{ transform:translateY(-2px) rotate(0); box-shadow:0 1px 1px rgba(20,4,10,.18), 0 16px 28px -8px rgba(20,4,10,.5); }
+.adm .cp-hoja .tabla-container .tabla-responsive{ background:transparent; }
+
+/* animación: la hoja se despliega */
+@keyframes hojaDespliega{
+    0%  { opacity:0; transform:perspective(1200px) rotateX(-82deg) translateY(-6px); }
+    55% { opacity:1; transform:perspective(1200px) rotateX(9deg); }
+    80% { transform:perspective(1200px) rotateX(-3deg); }
+    100%{ opacity:1; transform:perspective(1200px) rotateX(0); }
+}
+.adm .cp-hoja.cp-entra,
+.adm .cp-hoja{ animation:none; }
+.adm .hoja-anim{ animation:hojaDespliega .75s cubic-bezier(.25,.8,.25,1) both; }
+.adm .cp-hoja .registro-card.cp-dato{ animation:hojaDespliega .7s cubic-bezier(.25,.8,.25,1) both; }
+@media (prefers-reduced-motion:reduce){ .adm .hoja-anim, .adm .cp-hoja .registro-card.cp-dato{ animation:none; } }
+@media (max-width:760px){
+    .adm .cp-hoja .tabla-container, .adm .cp-hoja .form-presupuesto, .adm .cp-hoja .historial-container, .adm .cp-hoja .registro-card{ padding-left:16px; background-image:none; }
+}
+/* en Pliegos cada registro ya es una hoja: el contenedor no */
+.adm .cp-hoja .tabla-container:has(.contenedor-registros){ background:none; box-shadow:none; padding:0; }
+.adm .cp-hoja .tabla-container:has(.contenedor-registros)::before,
+.adm .cp-hoja .tabla-container:has(.contenedor-registros)::after{ display:none; }
+.adm .cp-hoja .tabla-container:has(.contenedor-registros) .tabla-header h2{ color:#E7CD86; }
+/* hojas apiladas con sombras (un ::before quedaría encima del papel al animar) */
+.adm .cp-hoja .tabla-container::before,
+.adm .cp-hoja .form-presupuesto::before,
+.adm .cp-hoja .historial-container::before{ display:none; }
+.adm .cp-hoja .tabla-container:not(:has(.contenedor-registros)),
+.adm .cp-hoja .form-presupuesto,
+.adm .cp-hoja .historial-container{
+    isolation:auto;
+    box-shadow:0 1px 1px rgba(20,4,10,.18), 5px 6px 0 -1px #EFE7D6, 5px 6px 2px -1px rgba(20,4,10,.25), 9px 12px 0 -2px #E6DCC6, 0 18px 30px -8px rgba(20,4,10,.5);
+}
+/* el registro de Pliegos conserva el diseño del área (tarjeta blanca) y solo se despliega como hoja */
+.adm .cp-hoja .registro-card.rc-admin,
+.adm .cp-hoja .registro-card.rc-admin:nth-child(odd),
+.adm .cp-hoja .registro-card.rc-admin:nth-child(even){ background:#fff; padding:16px 20px 14px 24px; border-radius:14px; transform:none; box-shadow:0 1px 2px rgba(20,4,10,.15), 0 10px 24px -8px rgba(20,4,10,.45); }
+.adm .cp-hoja .registro-card.rc-admin::after{ display:none; }
+.adm .cp-hoja .registro-card.rc-admin:hover{ transform:translateY(-2px); }
+.adm .rc.rc-admin{ width:100% !important; box-sizing:border-box; }
+/* mientras llega la nueva U.P. */
+.adm .cp-cargando-txt{ padding:28px 12px !important; text-align:center !important; color:#8A7A80; font-size:12.5px; font-weight:600; letter-spacing:.3px; }
+.adm div.cp-cargando-txt{ color:#E7CD86; }
+.adm .cp-cargando .cp-cargando-txt{ animation:cpLate 1.1s ease-in-out infinite; }
+@keyframes cpLate{ 50%{ opacity:.45; } }
+@media (prefers-reduced-motion:reduce){ .adm .cp-cargando .cp-cargando-txt{ animation:none; } }
+
+/* =====================================================================
+   SIN U.P. ELEGIDA — nota post-it dorada
+===================================================================== */
+.adm .cp-postit{ display:none; }
+.adm .cp-sin-up > .cp-hoja{ display:none; }
+.adm .cp-sin-up{ min-height:340px; display:grid; place-items:center; }
+.adm .cp-sin-up > .cp-postit{
+    display:flex; flex-direction:column; align-items:center; gap:10px; position:relative;
+    width:min(360px,86%); padding:34px 28px 26px; text-align:center;
+    background:linear-gradient(160deg,#F6E3A6 0%,#E9C96E 55%,#D9B04E 100%);
+    color:#4A3410; border-radius:3px 3px 26px 3px;
+    box-shadow:0 2px 2px rgba(60,30,0,.2), 0 18px 30px -10px rgba(20,4,10,.6), inset 0 -18px 30px -20px rgba(120,80,10,.45);
+    transform:rotate(-2.5deg);
+    animation:postitPega .7s cubic-bezier(.2,1.4,.4,1) both;
+}
+.adm .cp-postit p{ margin:0; font:600 17px/1.45 'Montserrat',sans-serif; text-wrap:balance; }
+.adm .cp-postit b{ color:#6E1B2F; }
+.adm .cp-postit-cinta{
+    position:absolute; top:-12px; left:50%; width:96px; height:26px; transform:translateX(-50%) rotate(3deg);
+    background:rgba(255,255,255,.55); box-shadow:0 1px 3px rgba(0,0,0,.15);
+}
+.adm .cp-postit-flecha{ font-size:22px; font-weight:800; color:#6E1B2F; animation:postitFlecha 1.4s ease-in-out infinite; }
+@keyframes postitPega{ from{ opacity:0; transform:translateY(-24px) rotate(-9deg) scale(.92); } to{ opacity:1; transform:rotate(-2.5deg); } }
+@keyframes postitFlecha{ 50%{ transform:translateY(-6px); } }
+
+/* =====================================================================
+   PESTAÑA EN USO — dorada, iluminada y con destellos
+===================================================================== */
+.adm .cp-pestanas{ padding-top:14px; }
+.adm .cp-pestanas .sc-card[aria-selected="true"],
+.adm .cp-pestanas .sc-card[aria-selected="true"]:hover{
+    overflow:visible;
+    background:linear-gradient(180deg,#FBE7A8 0%,#E8C566 45%,#C9A24E 100%);
+    color:#4A1020; border-color:#B08A3A;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 0 14px rgba(240,200,90,.75), 0 0 32px rgba(240,200,90,.4);
+    animation:tabBrilla 2.2s ease-in-out infinite;
+}
+.adm .cp-pestanas .sc-card[aria-selected="true"] small{ color:#6E1B2F; }
+.adm .cp-pestanas .sc-card[aria-selected="true"]::before,
+.adm .cp-pestanas .sc-card[aria-selected="true"]::after{
+    content:"✦"; position:absolute; pointer-events:none; color:#FFF6CF;
+    text-shadow:0 0 6px #FFE38A, 0 0 12px #F2C94C; animation:destello 1.8s ease-in-out infinite;
+}
+.adm .cp-pestanas .sc-card[aria-selected="true"]::before{ top:-9px; right:6px; font-size:15px; }
+.adm .cp-pestanas .sc-card[aria-selected="true"]::after{ top:8px; left:-5px; font-size:10px; animation-delay:.9s; }
+.adm .cp-pestanas .sc-card[aria-selected="true"] b{ position:relative; }
+.adm .cp-pestanas .sc-card[aria-selected="true"] b::after{
+    content:"✧"; position:absolute; top:-10px; right:-14px; font-size:11px; color:#fff; text-shadow:0 0 8px #FFE38A;
+    animation:destello 1.8s ease-in-out .45s infinite;
+}
+@keyframes tabBrilla{
+    0%,100%{ box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 0 12px rgba(240,200,90,.6), 0 0 26px rgba(240,200,90,.3); }
+    50%    { box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 0 20px rgba(255,215,110,.95), 0 0 44px rgba(240,200,90,.55); }
+}
+@keyframes destello{
+    0%,100%{ opacity:0; transform:scale(.3) rotate(0); }
+    45%    { opacity:1; transform:scale(1.15) rotate(90deg); }
+    70%    { opacity:.8; transform:scale(.9) rotate(140deg); }
+}
+@media (prefers-reduced-motion:reduce){
+    .adm .cp-sin-up > .cp-postit, .adm .cp-postit-flecha,
+    .adm .cp-pestanas .sc-card[aria-selected="true"],
+    .adm .cp-pestanas .sc-card[aria-selected="true"]::before,
+    .adm .cp-pestanas .sc-card[aria-selected="true"]::after,
+    .adm .cp-pestanas .sc-card[aria-selected="true"] b::after{ animation:none; }
+}

@@ -1,0 +1,199 @@
+/* =====================================================================
+   VIÁTICOS POR U.P. EN CARPETA
+   Mismo lenguaje que Presupuestos / Pliegos / Pagos (css/admin-moderno.css):
+   las pestañas de U.P. son separadores guinda, la activa se ilumina dorada,
+   y la tabla es una hoja dentro de la carpeta. Va después del <style> de la
+   página, por eso todo cuelga de «body .tv».
+===================================================================== */
+
+body .tv .tv-pestanas{ gap:0; padding:14px 18px 0; margin:0 0 -1px; position:relative; z-index:2; align-items:flex-end; }
+body .tv .tv-pestana{
+    min-width:92px; height:50px; justify-content:center; margin:0 -6px 0 0; padding:9px 20px 10px; top:0;
+    border:1px solid #3D1420; border-bottom:0; border-radius:12px 12px 0 0;
+    background:linear-gradient(#5A1C2C,#47131F); color:#D9B9C2;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 2px 0 3px rgba(20,4,10,.25);
+    transform:translateY(5px); transition:transform .22s cubic-bezier(.2,.8,.2,1), background .2s, color .2s;
+}
+body .tv .tv-pestana b{ font-weight:700; position:relative; }
+body .tv .tv-pestana small{ white-space:nowrap; }
+body .tv .tv-pestana:hover{ transform:translateY(1px); background:linear-gradient(#7A2C40,#621F30); color:#fff; }
+body .tv .tv-pestana[aria-selected="true"],
+body .tv .tv-pestana[aria-selected="true"]:hover{
+    z-index:3; height:55px; transform:none; overflow:visible;
+    background:linear-gradient(180deg,#FBE7A8 0%,#E8C566 45%,#C9A24E 100%);
+    color:#4A1020; border-color:#B08A3A;
+    animation:tvTabBrilla 2.2s ease-in-out infinite;
+}
+body .tv .tv-pestana[aria-selected="true"] small{ color:#6E1B2F; opacity:1; }
+body .tv .tv-pestana[aria-selected="true"]::before,
+body .tv .tv-pestana[aria-selected="true"]::after,
+body .tv .tv-pestana[aria-selected="true"] b::after{
+    content:"✦"; position:absolute; pointer-events:none; color:#FFF6CF;
+    text-shadow:0 0 6px #FFE38A, 0 0 12px #F2C94C; animation:tvDestello 1.8s ease-in-out infinite;
+}
+body .tv .tv-pestana[aria-selected="true"]::before{ top:-9px; right:6px; font-size:15px; }
+body .tv .tv-pestana[aria-selected="true"]::after{ top:8px; left:-5px; font-size:10px; animation-delay:.9s; }
+body .tv .tv-pestana[aria-selected="true"] b::after{ content:"✧"; top:-10px; right:-14px; font-size:11px; color:#fff; animation-delay:.45s; }
+
+/* la carpeta y su hoja */
+body .tv .tv-tarjeta{
+    padding:16px; border:1px solid #3D1420; border-radius:4px 16px 16px 16px; overflow:visible;
+    background:repeating-linear-gradient(115deg, rgba(255,255,255,.07) 0 2px, transparent 2px 7px), #6E2638;
+    box-shadow:0 2px 0 #56192A, 0 4px 0 #3D1420, 0 18px 40px rgba(40,8,18,.28);
+}
+body .tv .tv-scroll{
+    border-radius:4px; background:#FFFDF7;
+    box-shadow:0 1px 1px rgba(20,4,10,.18), 5px 6px 0 -1px #EFE7D6, 9px 12px 0 -2px #E6DCC6, 0 18px 30px -8px rgba(20,4,10,.5);
+    animation:tvHoja .75s cubic-bezier(.25,.8,.25,1) both; transform-origin:50% 0;
+}
+
+@keyframes tvTabBrilla{
+    0%,100%{ box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 0 12px rgba(240,200,90,.6), 0 0 26px rgba(240,200,90,.3); }
+    50%    { box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 0 20px rgba(255,215,110,.95), 0 0 44px rgba(240,200,90,.55); }
+}
+@keyframes tvDestello{
+    0%,100%{ opacity:0; transform:scale(.3) rotate(0); }
+    45%    { opacity:1; transform:scale(1.15) rotate(90deg); }
+    70%    { opacity:.8; transform:scale(.9) rotate(140deg); }
+}
+@keyframes tvHoja{
+    0%  { opacity:0; transform:perspective(1200px) rotateX(-82deg); }
+    55% { opacity:1; transform:perspective(1200px) rotateX(9deg); }
+    80% { transform:perspective(1200px) rotateX(-3deg); }
+    100%{ opacity:1; transform:none; }
+}
+@media (prefers-reduced-motion:reduce){
+    body .tv .tv-pestana, body .tv .tv-scroll,
+    body .tv .tv-pestana[aria-selected="true"],
+    body .tv .tv-pestana[aria-selected="true"]::before,
+    body .tv .tv-pestana[aria-selected="true"]::after,
+    body .tv .tv-pestana[aria-selected="true"] b::after{ animation:none; transition:none; }
+}
+@media (max-width:720px){ body .tv .tv-tarjeta{ padding:8px; } }
+/* barra de totales: tira dorada pegada al pie de la hoja */
+body .tv .tv-pie{ margin-top:10px; border-radius:4px; border-top:0; background:linear-gradient(180deg,#F6E3A6,#E3BF62); color:#4A1020; }
+body .tv .tv-pie b{ color:#4A1020; }
+
+/* esquinas redondas en toda la carpeta y la tira de totales más separada */
+body .tv .tv-tarjeta{ border-radius:16px; }
+body .tv .tv-pie{ margin-top:18px; border-radius:10px; box-shadow:0 6px 14px -6px rgba(20,4,10,.5); }
+
+/* barra de desplazamiento como resorte de cuaderno: espiral metálica y tope dorado */
+body .tv .tv-scroll{ scrollbar-width:auto; scrollbar-color:auto; }
+@supports not selector(::-webkit-scrollbar){ body .tv .tv-scroll{ scrollbar-color:#C9A24E #E9E1D3; } }
+body .tv .tv-scroll::-webkit-scrollbar{ width:16px; }
+body .tv .tv-scroll::-webkit-scrollbar-track{
+    background:
+      repeating-linear-gradient(180deg,
+        transparent 0 3px,
+        #8E8A86 3px 4px, #E8E6E2 4px 6px, #B9B5B0 6px 8px, #6F6A66 8px 9px,
+        transparent 9px 12px),
+      linear-gradient(90deg, #EDE6D8 0 3px, #D9D0C0 3px 13px, #EDE6D8 13px);
+    border-left:1px solid #E2D8C6;
+}
+body .tv .tv-scroll::-webkit-scrollbar-thumb{
+    border-radius:999px; border:3px solid transparent; background-clip:padding-box;
+    background-color:#C9A24E;
+    background-image:linear-gradient(90deg, rgba(255,255,255,.55), rgba(255,255,255,0) 60%),
+                     repeating-linear-gradient(180deg, transparent 0 4px, rgba(90,50,0,.25) 4px 5px);
+    box-shadow:inset 0 0 0 1px rgba(120,80,10,.35);
+}
+body .tv .tv-scroll::-webkit-scrollbar-thumb:hover{ background-color:#E0B95C; }
+body .tv .tv-scroll::-webkit-scrollbar-button{ display:none; height:0; }
+
+/* esquina superior izquierda (la página la dejaba recta con !important) */
+body .tv .tv-tarjeta{ border-top-left-radius:16px !important; }
+
+/* el resorte del lado izquierdo, como cuaderno */
+body .tv .tv-scroll{ direction:rtl; }
+body .tv .tv-scroll > *{ direction:ltr; }
+body .tv .tv-scroll::-webkit-scrollbar-track{ border-left:0; border-right:1px solid #E2D8C6; }
+
+/* alto: lo fija js (ajustarAlto en tabla-viaticos.js) para que el total siempre quede a la vista */
+body .tv .tv-scroll{ height:var(--tv-alto, max(260px, calc(100vh - 470px))); }
+
+/* resorte dorado y una chispa como indicador */
+body .tv .tv-scroll::-webkit-scrollbar{ width:18px; }
+body .tv .tv-scroll::-webkit-scrollbar-track{
+    background:
+      repeating-linear-gradient(180deg,
+        transparent 0 3px,
+        #8A6420 3px 4px, #FFF1B8 4px 6px, #E2B84E 6px 8px, #7A5414 8px 9px,
+        transparent 9px 12px),
+      linear-gradient(90deg, #F3E6C4 0 4px, #E8D29A 4px 14px, #F3E6C4 14px);
+    border-right:1px solid #D9BE7A;
+}
+body .tv .tv-scroll::-webkit-scrollbar-thumb{
+    border:0; border-radius:0; box-shadow:none; background-color:transparent;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23FFFBE6'/%3E%3Cstop offset='.45' stop-color='%23FFE38A' stop-opacity='.85'/%3E%3Cstop offset='1' stop-color='%23F2C94C' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='20' cy='20' r='19' fill='url(%23g)'/%3E%3Cpath d='M20 2 L23 17 L38 20 L23 23 L20 38 L17 23 L2 20 L17 17 Z' fill='%23FFF6CF' stroke='%23C9A24E' stroke-width='1'/%3E%3Cpath d='M20 9 L21.5 18.5 L31 20 L21.5 21.5 L20 31 L18.5 21.5 L9 20 L18.5 18.5 Z' fill='%23FFFFFF'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:center; background-size:22px 22px;
+    min-height:26px;
+}
+body .tv .tv-scroll::-webkit-scrollbar-thumb:hover{ background-size:26px 26px; }
+@supports not selector(::-webkit-scrollbar){ body .tv .tv-scroll{ scrollbar-color:#F2C94C #E8D29A; } }
+/* la chispa resalta sobre el resorte: medallón guinda con halo */
+body .tv .tv-scroll::-webkit-scrollbar-thumb{
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 3 L23 17 L37 20 L23 23 L20 37 L17 23 L3 20 L17 17 Z' fill='%23FFE38A' stroke='%23FFF8DA' stroke-width='1.2'/%3E%3Cpath d='M20 10 L21.4 18.6 L30 20 L21.4 21.4 L20 30 L18.6 21.4 L10 20 L18.6 18.6 Z' fill='%23FFFFFF'/%3E%3C/svg%3E"),
+      radial-gradient(circle at center, #5F2132 0 7px, rgba(255,215,110,.85) 8px, rgba(255,215,110,0) 9px);
+    background-size:18px 18px, 18px 18px;
+    background-position:center, center;
+    background-repeat:no-repeat;
+    filter:drop-shadow(0 0 4px #FFD76E);
+}
+body .tv .tv-scroll::-webkit-scrollbar-thumb:hover{ background-size:20px 20px, 18px 18px; }
+
+/* =====================================================================
+   BARRA DERECHA DORADA LISA + CHISPA DE SOLDADURA (div .tv-chispa, js)
+===================================================================== */
+body .tv .tv-scroll{ direction:ltr; }
+body .tv .tv-scroll::-webkit-scrollbar{ width:12px; }
+body .tv .tv-scroll::-webkit-scrollbar-track{ background:linear-gradient(90deg,#E9C766,#D4AE52); border:0; border-radius:0 4px 4px 0; }
+body .tv .tv-scroll::-webkit-scrollbar-thumb,
+body .tv .tv-scroll::-webkit-scrollbar-thumb:hover{ background:transparent; border:0; box-shadow:none; filter:none; min-height:30px; }
+@supports not selector(::-webkit-scrollbar){ body .tv .tv-scroll{ scrollbar-color:#FFF3C4 #E2BC5C; } }
+
+body .tv .tv-tarjeta{ position:relative; }
+.tv-chispa{ position:absolute; width:0; height:0; pointer-events:none; z-index:5; }
+.tv-chispa i{ position:absolute; display:block; border-radius:50%; }
+/* núcleo: punto blanco incandescente que parpadea */
+.tv-chispa .nucleo{
+    left:-6px; top:-6px; width:12px; height:12px; background:#fff;
+    box-shadow:0 0 4px 2px #fff, 0 0 10px 4px #FFE38A, 0 0 22px 8px rgba(255,170,40,.75), 0 0 36px 12px rgba(120,170,255,.25);
+    animation:soldaNucleo .12s steps(2) infinite;
+}
+/* chispas que saltan */
+.tv-chispa .p{
+    left:-1.5px; top:-1.5px; width:3px; height:3px; background:#FFF4C2;
+    box-shadow:0 0 4px 1px #FFB52E; opacity:0;
+    animation:soldaChispa .55s ease-out infinite;
+}
+.tv-chispa .p:nth-child(2){ --dx:-26px; --dy:-18px; animation-delay:.00s; }
+.tv-chispa .p:nth-child(3){ --dx:-22px; --dy: 14px; animation-delay:.08s; }
+.tv-chispa .p:nth-child(4){ --dx:-14px; --dy:-28px; animation-delay:.16s; }
+.tv-chispa .p:nth-child(5){ --dx:-30px; --dy:  2px; animation-delay:.24s; }
+.tv-chispa .p:nth-child(6){ --dx:-10px; --dy: 26px; animation-delay:.32s; }
+.tv-chispa .p:nth-child(7){ --dx:-20px; --dy:-6px;  animation-delay:.40s; }
+.tv-chispa .p:nth-child(8){ --dx: 8px;  --dy:-20px; animation-delay:.12s; }
+.tv-chispa .p:nth-child(9){ --dx: 6px;  --dy: 18px; animation-delay:.28s; }
+@keyframes soldaNucleo{
+    0%  { transform:scale(1);   opacity:1; }
+    50% { transform:scale(1.35); opacity:.85; }
+}
+@keyframes soldaChispa{
+    0%  { opacity:1; transform:translate(0,0) scale(1.2); }
+    70% { opacity:1; }
+    100%{ opacity:0; transform:translate(var(--dx), calc(var(--dy) + 14px)) scale(.3); }
+}
+@media (prefers-reduced-motion:reduce){ .tv-chispa .nucleo{ animation:none; } .tv-chispa .p{ display:none; } }
+/* barra más delgada y chispa más discreta */
+body .tv .tv-scroll::-webkit-scrollbar{ width:6px; }
+.tv-chispa .nucleo{
+    left:-3px; top:-3px; width:6px; height:6px;
+    box-shadow:0 0 2px 1px #fff, 0 0 6px 2px #FFE38A, 0 0 12px 4px rgba(255,170,40,.45);
+}
+.tv-chispa .p{ left:-1px; top:-1px; width:2px; height:2px; box-shadow:0 0 2px 1px #FFB52E; }
+.tv-chispa{ transform:scale(.6); }
+/* destellos más grandes (el núcleo sigue chico) */
+.tv-chispa{ transform:none; }
+.tv-chispa .p{ left:-1.5px; top:-1.5px; width:3px; height:3px; box-shadow:0 0 4px 1px #FFB52E, 0 0 1px #fff; }

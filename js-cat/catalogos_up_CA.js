@@ -36,7 +36,8 @@ const personas = [
     "María Elena Tello Sánchez",
     "Ernesto Martínez Aguilar",
     "Ana María Rodríguez Rosales",
-    "Juan Javier Jaramillo Sanchez"
+    "Juan Javier Jaramillo Sanchez",
+    "Adriana Avila Flores"
 
 ];
 

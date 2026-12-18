@@ -14,7 +14,7 @@
 
 (function(){
 
-    const API_IA = (window.IA_API_BASE || "https://sebiso-pliegos-oficios-1.onrender.com") + "/api/ia/redactar-up";
+    const API_IA = (window.IA_API_BASE || "https://api.nouve.mx/pliegos") + "/api/ia/redactar-up";
 
     const $ = id => document.getElementById(id);
     const TOTAL = 4;
